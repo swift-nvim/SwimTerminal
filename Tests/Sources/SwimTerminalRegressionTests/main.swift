@@ -1,11 +1,7 @@
 import Foundation
 import SwimTerminal
 import Terminal
-import Testing
-
-private enum RegressionFailure: Error {
-    case failed
-}
+import TestFlows
 
 // Check mappings as well as rendered strings: wrapping must not lose source
 // characters or leave cursor offsets pointing at their pre-wrap positions.
@@ -117,8 +113,4 @@ let suite = TestSuite("terminal wrapping regressions") {
     }
 }
 
-let result = await TestRunner.run(suite)
-print(String(describing: result))
-if result.isFailure {
-    throw RegressionFailure.failed
-}
+await TestFlowCLI.run(suite)

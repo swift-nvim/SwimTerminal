@@ -19,7 +19,7 @@ let package = Package(
         ),
     ],
     dependencies: [
-        .package(url: "https://github.com/swift-tooling/Testing.git", branch: "master"),
+        .package(url: "https://github.com/swift-tooling/TestFlows.git", branch: "master"),
         .package(
             url: "https://github.com/swift-nvim/Swim.git",
             branch: "master"
@@ -41,7 +41,7 @@ let package = Package(
     targets: [
         .executableTarget(
             name: "SwimTerminalRegressionTests",
-            dependencies: [.product(name: "SwimTerminal", package: "SwimTerminal"), "Terminal", .product(name: "Surface", package: "Surface"), .product(name: "Testing", package: "Testing")]
+            dependencies: [.product(name: "SwimTerminal", package: "SwimTerminal"), "Terminal", .product(name: "Surface", package: "Surface"), .product(name: "TestFlows", package: "TestFlows")]
         ),
         .executableTarget(
             name: "SwimTerminalTestFlows",
